@@ -27,6 +27,15 @@ Helps you come back to learning consistently, even when the questions are hard:
 
 No points, no leaderboards, no ability scores.
 
+![The progress view: a 14-day run, the last four weeks, recent wins and a study plan](docs/screenshots/progress.png)
+
+In a lesson, the streak is in the top bar, and on a milestone day the tutor shows the
+milestone card:
+
+![A lesson with the milestone card for 14 learning days in a row](docs/screenshots/lesson.png)
+
+The screenshots show example data.
+
 ## Why it is built this way
 
 - Gamification has small positive effects on learning, motivation and behavior on
@@ -102,15 +111,11 @@ npm run install:local -- ../../learnharness/data/plugins   # then restart LearnH
 
 ### Publishing a release
 
-1. Once: `npm run keygen` creates this plugin's signing key at
-   `~/.config/learnharness-gamification/signing-key.pem` and writes its public key to
-   `src/update-key.ts`. Back it up and never commit it; losing it means installed copies
-   reject updates until reinstalled manually.
-2. Bump `version` in `manifest.json` and `package.json`.
-3. `npm run release -- --notes "What changed"` writes `gamification-<version>.zip`,
+1. Bump `version` in `manifest.json` and `package.json`.
+2. `npm run release -- --notes "What changed"` writes `gamification-<version>.zip`,
    `latest.json` and `latest.json.sig` to `release/` (it refuses to sign with a key that
    does not match `src/update-key.ts`).
-4. Publish them: `gh release create v<version> -R All-Light/learnharness-gamification release/*`.
+3. Publish them: `gh release create v<version> -R All-Light/learnharness-gamification release/*`.
 
 ## License
 
